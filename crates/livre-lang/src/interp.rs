@@ -283,7 +283,9 @@ impl Interpreter {
 
     pub fn reset_path_cache(&mut self) {
         self.path_functions.clear();
-        self.file_locals.clear();
+        // `file_locals` is kept: it holds the local functions of files that may still be
+        // running (a function that calls `addpath` must still reach its own local
+        // functions), and file ids are never reused, so its entries cannot go stale.
         self.path_scripts.clear();
         self.classes.clear();
         self.not_on_path.clear();
@@ -530,6 +532,16 @@ impl Interpreter {
         v
     }
 
+    /// The variables `save` sees: the workspace's own variables and the global variables
+    /// declared in it (`global x` makes `x` part of the workspace, as in MATLAB).
+    pub(crate) fn var_names_with_globals(&self) -> Vec<String> {
+        let f = self.frame();
+        let mut v: Vec<String> = f.vars.keys().cloned().collect();
+        v.extend(f.globals.iter().filter(|g| self.global_vars.contains_key(g.as_str()) && !f.vars.contains_key(g.as_str())).cloned());
+        v.sort();
+        v
+    }
+
     pub(crate) fn clear_current_scope(&mut self) {
         let vars: Vec<Value> = self.frame_mut().vars.drain().map(|(_, v)| v).collect();
         for v in &vars {
@@ -562,6 +574,9 @@ impl Interpreter {
     // ---- search path -------------------------------------------------------------------
 
     fn read_path_file(&self, name: &str) -> Option<(PathBuf, String)> {
+        if name.contains('.') {
+            return self.read_package_file(name);
+        }
         if name.is_empty() || !name.chars().all(|c| c.is_alphanumeric() || c == '_') {
             return None;
         }
@@ -572,6 +587,27 @@ impl Interpreter {
             }
             // Class folders: @Name/Name.m
             let p = dir.join(format!("@{name}")).join(format!("{name}.m"));
+            if let Ok(src) = std::fs::read_to_string(&p) {
+                return Some((p, src));
+            }
+        }
+        None
+    }
+
+    /// A function or script in a package folder: `a.b.name` is `+a/+b/name.m` in a folder
+    /// of the search path.
+    fn read_package_file(&self, name: &str) -> Option<(PathBuf, String)> {
+        let parts: Vec<&str> = name.split('.').collect();
+        if parts.len() < 2 || parts.iter().any(|p| p.is_empty() || !p.chars().all(|c| c.is_alphanumeric() || c == '_')) {
+            return None;
+        }
+        let (last, pkgs) = parts.split_last()?;
+        for dir in &self.search_path {
+            let mut p = dir.clone();
+            for pkg in pkgs {
+                p.push(format!("+{pkg}"));
+            }
+            p.push(format!("{last}.m"));
             if let Ok(src) = std::fs::read_to_string(&p) {
                 return Some((p, src));
             }
@@ -2163,7 +2199,10 @@ If you want to design a new filter with different specifications, use the design
             return None;
         }
         let full = p.join(".");
-        crate::builtins::exists(&full).then_some(full)
+        let in_package_folder = || {
+            self.path_functions.contains_key(&full) || self.path_scripts.contains_key(&full) || self.read_package_file(&full).is_some()
+        };
+        (crate::builtins::exists(&full) || in_package_folder()).then_some(full)
     }
 
     /// `v(args)`: indexing, or calling a function handle.
