@@ -1,5 +1,5 @@
 //! Behaviour that Dynare 7.1 depends on, found while running a Dynare model in MatLivre.
-//! Expected values recorded from MATLAB (R2021b `-batch`; the same in R2023b).
+//! Expected values recorded from MATLAB R2023b `-batch`.
 
 use livre_lang::{Interpreter, OutputKind};
 
@@ -49,6 +49,21 @@ fn abbreviated_uniform_output_option() {
 }
 
 #[test]
+fn one_letter_is_not_an_option_abbreviation() {
+    let src = "try, cellfun(@(x) x, {1}, 'u', 0); disp('taken'), catch, disp('rejected'), end\n\
+               try, structfun(@(x) x, struct('a', 1), 'u', 0); disp('taken'), catch, disp('rejected'), end\n\
+               disp(class(cellfun(@(x) x, {1}, 'er', @(s, v) 0)))";
+    assert_eq!(run("oneletter", &[], src), "rejected\nrejected\ndouble\n");
+}
+
+#[test]
+fn exist_reports_zero_for_package_members() {
+    let files = [("+pk/twice.m", "function r = twice(x)\nr = 2*x;\nend\n")];
+    let src = "disp(pk.twice(1)); disp(exist('pk.twice')); disp(exist('pk.twice', 'file')); disp(isempty(which('pk.twice')))";
+    assert_eq!(run("exist", &files, src), "     2\n     0\n     0\n   0\n");
+}
+
+#[test]
 fn arrayfun_char_input_is_not_taken_for_an_option() {
     // A char array right after the function is an input, even if it reads like 'u'.
     assert_eq!(run("charinput", &[], "disp(arrayfun(@(c) double(c), 'u'))"), "   117\n");
@@ -84,5 +99,15 @@ fn save_sees_global_variables_of_the_workspace() {
 fn system_passes_a_quoted_program_path_to_cmd() {
     // Dynare runs "C:\dynare\...\dynare-preprocessor" with system().
     let src = "[st, out] = system('\"C:\\Windows\\System32\\cmd.exe\" /c echo quoted ok'); disp(st); disp(strtrim(out))";
-    assert_eq!(run("system", &[], src), "     0\nquoted ok\n");
+    // Another test may `cd` the process into a folder it then deletes, and cmd.exe cannot
+    // start there ("The current directory is invalid."): try again in that case.
+    let mut out = run("system", &[], src);
+    for _ in 0..20 {
+        if !out.contains("current directory is invalid") {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        out = run("system", &[], src);
+    }
+    assert_eq!(out, "     0\nquoted ok\n");
 }

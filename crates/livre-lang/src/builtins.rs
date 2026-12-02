@@ -1890,13 +1890,15 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
                     _ => {}
                 }
             }
+            // MATLAB's exist reports 0 for a function or script in a package folder.
+            let function = it.has_function(&n) && !(n.contains('.') && it.function_file(&n).is_some());
             // 1 variable, 5 built-in, 2 function or file, 7 folder.
             let found = match kind.as_str() {
                 "var" => if it.get_var(&n).is_some() { 1.0 } else { 0.0 },
                 "builtin" => if exists(&n) { 5.0 } else { 0.0 },
                 "dir" => if path.is_dir() { 7.0 } else { 0.0 },
-                "file" => if it.has_function(&n) || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
-                _ => if it.get_var(&n).is_some() { 1.0 } else if exists(&n) { 5.0 } else if it.has_function(&n) || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
+                "file" => if function || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
+                _ => if it.get_var(&n).is_some() { 1.0 } else if exists(&n) { 5.0 } else if function || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
             };
             num(found)
         }
@@ -3043,13 +3045,13 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
             while i < a.len() {
                 if a[i].is_text() && !matches!(a[i], Value::Cell(_)) {
                     let t = a[i].text()?;
-                    // MATLAB accepts any case-insensitive prefix of an option name
-                    // ('uni', 'Uniform'); prefixes count only after the first input
-                    // and when a value follows, so a char input to arrayfun is not taken
-                    // for an option.
+                    // MATLAB accepts a case-insensitive prefix of at least two characters
+                    // of an option name ('un', 'Uniform'); prefixes count only after the
+                    // first input and when a value follows, so a char input to arrayfun is
+                    // not taken for an option.
                     let opt = |full: &str| {
                         t.eq_ignore_ascii_case(full)
-                            || (i >= 2 && i + 1 < a.len() && !t.is_empty() && t.len() <= full.len() && full.is_char_boundary(t.len()) && full[..t.len()].eq_ignore_ascii_case(&t))
+                            || (i >= 2 && i + 1 < a.len() && t.len() >= 2 && t.len() <= full.len() && full.is_char_boundary(t.len()) && full[..t.len()].eq_ignore_ascii_case(&t))
                     };
                     if opt("UniformOutput") {
                         uniform = a.get(i + 1).map(|v| v.is_true()).transpose()?.unwrap_or(true);
