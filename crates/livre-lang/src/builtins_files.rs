@@ -788,7 +788,7 @@ pub fn call(it: &mut Interpreter, name: &str, a: &[Value], nargout: usize) -> Re
         "system" | "dos" | "unix" => {
             let cmd = arg(a, 0, name)?.text()?;
             let echo = a.iter().skip(1).any(|v| v.text().map(|t| t == "-echo").unwrap_or(false));
-            let output = if cfg!(windows) { std::process::Command::new("cmd").args(["/C", &cmd]).output() } else { std::process::Command::new("sh").args(["-c", &cmd]).output() };
+            let output = shell_command(&cmd).output();
             let (status, text) = match output {
                 Ok(o) => (o.status.code().unwrap_or(1) as f64, format!("{}{}", String::from_utf8_lossy(&o.stdout), String::from_utf8_lossy(&o.stderr))),
                 Err(e) => (1.0, e.to_string()),
@@ -801,6 +801,25 @@ pub fn call(it: &mut Interpreter, name: &str, a: &[Value], nargout: usize) -> Re
         }
         _ => Ok(None),
     }
+}
+
+/// The shell command `system`, `dos` and `unix` run. On Windows the command reaches
+/// `cmd.exe` verbatim (`cmd /S /C "<command>"`): passed as an ordinary argument, its
+/// quotes would be escaped as `\"`, which cmd.exe does not understand, so a quoted
+/// program path such as `"C:\dir\prog" args` would fail.
+#[cfg(windows)]
+fn shell_command(cmd: &str) -> std::process::Command {
+    use std::os::windows::process::CommandExt;
+    let mut c = std::process::Command::new("cmd");
+    c.args(["/S", "/C"]).raw_arg(format!("\"{cmd}\""));
+    c
+}
+
+#[cfg(not(windows))]
+fn shell_command(cmd: &str) -> std::process::Command {
+    let mut c = std::process::Command::new("sh");
+    c.args(["-c", cmd]);
+    c
 }
 
 fn copy_dir(src: &Path, dst: &Path) -> std::io::Result<()> {

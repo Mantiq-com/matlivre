@@ -3043,12 +3043,20 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
             while i < a.len() {
                 if a[i].is_text() && !matches!(a[i], Value::Cell(_)) {
                     let t = a[i].text()?;
-                    if t.eq_ignore_ascii_case("UniformOutput") {
+                    // MATLAB accepts any case-insensitive prefix of an option name
+                    // ('uni', 'Uniform'); prefixes count only after the first input
+                    // and when a value follows, so a char input to arrayfun is not taken
+                    // for an option.
+                    let opt = |full: &str| {
+                        t.eq_ignore_ascii_case(full)
+                            || (i >= 2 && i + 1 < a.len() && !t.is_empty() && t.len() <= full.len() && full.is_char_boundary(t.len()) && full[..t.len()].eq_ignore_ascii_case(&t))
+                    };
+                    if opt("UniformOutput") {
                         uniform = a.get(i + 1).map(|v| v.is_true()).transpose()?.unwrap_or(true);
                         i += 2;
                         continue;
                     }
-                    if t.eq_ignore_ascii_case("ErrorHandler") {
+                    if opt("ErrorHandler") {
                         error_handler = a.get(i + 1).cloned();
                         i += 2;
                         continue;
