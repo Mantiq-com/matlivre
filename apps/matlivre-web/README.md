@@ -8,7 +8,45 @@ through its exported entry point.
 The interpreter runs without the native compiler, threads, the clipboard, file functions or
 figure export, which a browser does not give a program.
 
-## Source and retained browser changes
+## Upstream update of 2026-12-03
+
+The fork tracks upstream `master`. The selected revision is
+[`cac17447d4d7af7c1a5919a7ad6e29e478ea2493`](https://github.com/campuslivre/matlivre/commit/cac17447d4d7af7c1a5919a7ad6e29e478ea2493),
+retrieved on 2026-12-03. The latest stable release remains
+[`v0.2.1`](https://github.com/campuslivre/matlivre/releases/tag/v0.2.1)
+(`d23a4643a4fb44e9a131907ba793244d04203af4`). Upstream has no browser
+application or host bridge, so the browser changes described below remain
+necessary. The merge retains the new cross-validation functions and interpreter
+compatibility fixes from upstream without changing the browser protocol.
+
+The local package from source `342bb8004b359e917c724a6d65e14b593421710a`
+was built with Rust `1.102.0-nightly (852931e6d 2026-12-01)`, Trunk
+`0.22.2` and wasm-bindgen `0.2.129`. The archive is
+`matlivre-web-upstream-cac1744.tar.gz` (SHA-256
+`f0babbd9731702c61206f3ec2eb8e3be3d5a79e1b0f7e9010f56dc249abb3f86`).
+The hosted Wasm file has SHA-256
+`421d2ea50af16fb23a76dafb3c8d5e1adb3e542a8e93bd5d6d3d337eb9b96`.
+
+The locked wasm32 check and release build passed. Hosted headless Chrome
+checks passed opening, creation, block changes, ordinary save and Save As,
+export to M without adopting the export name, reopen, command rejection, host
+theme, origin/source checks and disposal. Three fresh workers started, the
+calculation printed `42 5 0`, Stop interrupted a running loop, and a fresh
+worker printed `56`. The published `host-bridge-4` and the new build both
+opened each other's synthetic MLX files. No external requests, console errors,
+page exceptions or missing resources were observed. The archive has not been
+published. Authenticated storage and save acknowledgement checks remain
+outside these browser checks.
+
+The native language suite, with `RUST_MIN_STACK=16777216` and eight test
+threads, completed with 421 passed, one failed and two ignored. The remaining
+failure is `signal_matlab::signal_functions_match_matlab` at
+`crates/livre-lang/tests/all/signal_matlab.rs:203`: case 2138
+(`ellip(7,0.1,20,0.45,'high')`) differs from the recorded MATLAB values.
+The same test on unmodified upstream `cac17447` reproduced the same case and
+values. The test and its fixtures match the selected upstream revision.
+
+## Previous source and retained browser changes
 
 The upstream target is [`master` at `217e3fb20146596cc9eb77a1ae7016db769a66dc`](https://github.com/campuslivre/matlivre/commit/217e3fb20146596cc9eb77a1ae7016db769a66dc),
 retrieved on 2026-11-26 (`2026-11-26T18:56:09Z`). The latest stable release at retrieval is
