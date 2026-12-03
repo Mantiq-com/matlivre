@@ -25,7 +25,7 @@ was built with Rust `1.102.0-nightly (852931e6d 2026-12-01)`, Trunk
 `matlivre-web-upstream-cac1744.tar.gz` (SHA-256
 `f0babbd9731702c61206f3ec2eb8e3be3d5a79e1b0f7e9010f56dc249abb3f86`).
 The hosted Wasm file has SHA-256
-`421d2ea50af16fb23a76dafb3c8d5e1adb3e542a8e93bd5d6d3d337eb9b96`.
+`421d2ea50af16fb23a76dafb3c8d5e1adb3e542a8e93bd5d90d6d3d337eb9b96`.
 
 The locked wasm32 check and release build passed. Hosted headless Chrome
 checks passed opening, creation, block changes, ordinary save and Save As,
