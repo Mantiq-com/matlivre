@@ -51,7 +51,7 @@ pub fn function_names() -> Vec<&'static str> {
 fn all_names() -> &'static std::collections::HashSet<&'static str> {
     static ALL: std::sync::OnceLock<std::collections::HashSet<&'static str>> = std::sync::OnceLock::new();
     ALL.get_or_init(|| {
-        [NAMES, crate::builtins_elfun::NAMES, crate::builtins_datafun::NAMES, crate::builtins_lang::NAMES, crate::builtins_strings::NAMES, crate::builtins_types::NAMES, crate::builtins_dates::NAMES, crate::builtins_files::NAMES, crate::builtins_textio::NAMES, crate::builtins_data::NAMES, crate::builtins_media::NAMES, crate::builtins_archive::NAMES, crate::builtins_structio::NAMES, crate::gfx::NAMES, crate::builtins_plotfmt::NAMES, crate::builtins_graph3d::NAMES, crate::builtins_funfun::NAMES, crate::builtins_matfun::NAMES, crate::builtins_elmat::NAMES, crate::builtins_ops::NAMES, crate::builtins_specfun::NAMES, crate::polyshape::NAMES, crate::builtins_polyfun::NAMES, crate::builtins_geom::NAMES, crate::polyfun_classes::NAMES, crate::builtins_text::NAMES, crate::builtins_plot::NAMES, crate::time::NAMES, crate::table::NAMES, crate::sym::NAMES, crate::sym::extra::NAMES, crate::sym::special::NAMES, crate::sym::tools::NAMES, crate::sym::units::NAMES, crate::sym::transforms::NAMES, crate::sym::forms::NAMES, crate::sym::ode::NAMES, crate::sym::formula::NAMES, crate::sym::dae::NAMES, crate::containers::NAMES, crate::table_ops::NAMES, crate::builtins_plotmore::NAMES, crate::patterns::NAMES, crate::builtins_validate::NAMES, crate::graphs::NAMES, crate::graphs::FUNCS, crate::builtins_excel::NAMES, crate::builtins_sparse::NAMES, crate::builtins_ode::NAMES, crate::timetable::NAMES, crate::io_more::NAMES, crate::lang_more::NAMES, crate::plot_extra::NAMES, crate::volume::NAMES, crate::timeseries::NAMES, crate::charts::NAMES, crate::images::NAMES, crate::math_more::NAMES, crate::func_objects::NAMES, crate::files_more::NAMES, crate::random::NAMES, crate::timers::NAMES, crate::session_more::NAMES, crate::settings::NAMES, crate::sysobj::NAMES, crate::tiff::NAMES, crate::decomp::NAMES, crate::messages::NAMES, crate::ode_objects::NAMES, crate::gfx_util::NAMES, crate::figfile::NAMES, crate::xml_dom::NAMES, crate::gfx_defaults::NAMES, crate::signal::windows::NAMES, crate::signal::waveforms::NAMES, crate::signal::db::NAMES, crate::signal::analog::NAMES, crate::signal::iir::NAMES, crate::signal::fir::NAMES, crate::signal::response::NAMES, crate::signal::filtering::NAMES, crate::signal::conversions::NAMES, crate::signal::measures::NAMES, crate::signal::spectral::NAMES, crate::signal::transforms::NAMES, crate::signal::peaks::NAMES, crate::signal::smoothing::NAMES, crate::signal::lpc::NAMES, crate::signal::sos::NAMES, crate::signal::rational::NAMES, crate::signal::elliptic::NAMES, crate::signal::order::NAMES, crate::signal::firdes::NAMES, crate::signal::remez::NAMES, crate::signal::fanalysis::NAMES, crate::signal::measure2::NAMES, crate::signal::lpc2::NAMES, crate::signal::ar::NAMES, crate::signal::transforms2::NAMES, crate::signal::cepstra::NAMES, crate::signal::pspec::NAMES, crate::signal::change::NAMES, crate::signal::resamp::NAMES, crate::signal::bandwidth::NAMES, crate::signal::modeling::NAMES, crate::signal::pulses::NAMES, crate::signal::zcrate::NAMES, crate::signal::chgpts::NAMES, crate::signal::envelope::NAMES, crate::signal::invfreq::NAMES, crate::signal::stmcb::NAMES, crate::signal::yulewalk::NAMES, crate::signal::framing::NAMES, crate::signal::stfts::NAMES, crate::signal::maxflat::NAMES, crate::signal::findsig::NAMES, crate::signal::cls::NAMES, crate::signal::subspace::NAMES, crate::signal::zplane::NAMES, crate::signal::cfir::NAMES, crate::signal::mtm::NAMES, crate::signal::lomb::NAMES, crate::signal::octave::NAMES, crate::signal::wigner::NAMES, crate::signal::instf::NAMES, crate::signal::envspec::NAMES, crate::signal::tsa::NAMES, crate::signal::vmd::NAMES, crate::signal::tachorpm::NAMES, crate::signal::modal::NAMES, crate::signal::rpmmap::NAMES, crate::signal::rpmorder::NAMES, crate::signal::pspect::NAMES, crate::signal::xspec::NAMES, crate::signal::ifsst::NAMES, crate::signal::ridge::NAMES, crate::signal::digfilt::NAMES, crate::signal::lpfilt::NAMES, crate::signal::modalfit::NAMES, crate::signal::waveforms2::NAMES, crate::signal::ssconv::NAMES, crate::signal::gateway::NAMES, crate::signal::harmonic::NAMES, crate::signal::fillgaps::NAMES, crate::signal::magrec::NAMES, crate::signal::strips::NAMES, crate::signal::specdesc::NAMES, crate::signal::wavelet::NAMES, crate::stats::descr::NAMES, crate::stats::corr::NAMES, crate::stats::dist::NAMES, crate::stats::rnd::NAMES, crate::stats::htest::NAMES, crate::stats::dist_matrix::NAMES, crate::stats::hier::NAMES, crate::stats::pca::NAMES, crate::stats::regress::NAMES, crate::stats::kmeans::NAMES, crate::stats::sampling::NAMES, crate::stats::nonpar::NAMES, crate::stats::anova::NAMES, crate::stats::fitters::NAMES, crate::stats::ks::NAMES, crate::stats::linmodel::NAMES, crate::stats::glmodel::NAMES, crate::stats::misc::NAMES, crate::stats::tests2::NAMES, crate::stats::lifefit::NAMES, crate::stats::generic::NAMES, crate::stats::neighbors::NAMES, crate::stats::classif::NAMES, crate::stats::learners::NAMES, crate::stats::cluster2::NAMES, crate::stats::fits2::NAMES, crate::stats::searchers::NAMES, crate::stats::distobj::NAMES, crate::stats::anova2::NAMES, crate::stats::tests3::NAMES, crate::stats::tests4::NAMES, crate::stats::multcmp::NAMES, crate::stats::anovan::NAMES, crate::stats::tests5::NAMES, crate::stats::tests6::NAMES, crate::stats::tests7::NAMES, crate::stats::tests8::NAMES, crate::stats::tests9::NAMES, crate::stats::tests10::NAMES, crate::stats::tests11::NAMES, crate::stats::cvpart::NAMES]
+        [NAMES, crate::builtins_elfun::NAMES, crate::builtins_datafun::NAMES, crate::builtins_lang::NAMES, crate::builtins_strings::NAMES, crate::builtins_types::NAMES, crate::builtins_dates::NAMES, crate::builtins_files::NAMES, crate::builtins_textio::NAMES, crate::builtins_data::NAMES, crate::builtins_media::NAMES, crate::builtins_archive::NAMES, crate::builtins_structio::NAMES, crate::gfx::NAMES, crate::builtins_plotfmt::NAMES, crate::builtins_graph3d::NAMES, crate::builtins_funfun::NAMES, crate::builtins_matfun::NAMES, crate::builtins_elmat::NAMES, crate::builtins_ops::NAMES, crate::builtins_specfun::NAMES, crate::polyshape::NAMES, crate::builtins_polyfun::NAMES, crate::builtins_geom::NAMES, crate::polyfun_classes::NAMES, crate::builtins_text::NAMES, crate::builtins_plot::NAMES, crate::time::NAMES, crate::table::NAMES, crate::sym::NAMES, crate::sym::extra::NAMES, crate::sym::special::NAMES, crate::sym::tools::NAMES, crate::sym::units::NAMES, crate::sym::transforms::NAMES, crate::sym::forms::NAMES, crate::sym::ode::NAMES, crate::sym::formula::NAMES, crate::sym::dae::NAMES, crate::containers::NAMES, crate::table_ops::NAMES, crate::builtins_plotmore::NAMES, crate::patterns::NAMES, crate::builtins_validate::NAMES, crate::graphs::NAMES, crate::graphs::FUNCS, crate::builtins_excel::NAMES, crate::builtins_sparse::NAMES, crate::builtins_ode::NAMES, crate::timetable::NAMES, crate::io_more::NAMES, crate::lang_more::NAMES, crate::plot_extra::NAMES, crate::volume::NAMES, crate::timeseries::NAMES, crate::charts::NAMES, crate::images::NAMES, crate::math_more::NAMES, crate::func_objects::NAMES, crate::files_more::NAMES, crate::random::NAMES, crate::timers::NAMES, crate::session_more::NAMES, crate::settings::NAMES, crate::sysobj::NAMES, crate::tiff::NAMES, crate::decomp::NAMES, crate::messages::NAMES, crate::ode_objects::NAMES, crate::gfx_util::NAMES, crate::figfile::NAMES, crate::xml_dom::NAMES, crate::gfx_defaults::NAMES, crate::signal::windows::NAMES, crate::signal::waveforms::NAMES, crate::signal::db::NAMES, crate::signal::analog::NAMES, crate::signal::iir::NAMES, crate::signal::fir::NAMES, crate::signal::response::NAMES, crate::signal::filtering::NAMES, crate::signal::conversions::NAMES, crate::signal::measures::NAMES, crate::signal::spectral::NAMES, crate::signal::transforms::NAMES, crate::signal::peaks::NAMES, crate::signal::smoothing::NAMES, crate::signal::lpc::NAMES, crate::signal::sos::NAMES, crate::signal::rational::NAMES, crate::signal::elliptic::NAMES, crate::signal::order::NAMES, crate::signal::firdes::NAMES, crate::signal::remez::NAMES, crate::signal::fanalysis::NAMES, crate::signal::measure2::NAMES, crate::signal::lpc2::NAMES, crate::signal::ar::NAMES, crate::signal::transforms2::NAMES, crate::signal::cepstra::NAMES, crate::signal::pspec::NAMES, crate::signal::change::NAMES, crate::signal::resamp::NAMES, crate::signal::bandwidth::NAMES, crate::signal::modeling::NAMES, crate::signal::pulses::NAMES, crate::signal::zcrate::NAMES, crate::signal::chgpts::NAMES, crate::signal::envelope::NAMES, crate::signal::invfreq::NAMES, crate::signal::stmcb::NAMES, crate::signal::yulewalk::NAMES, crate::signal::framing::NAMES, crate::signal::stfts::NAMES, crate::signal::maxflat::NAMES, crate::signal::findsig::NAMES, crate::signal::cls::NAMES, crate::signal::subspace::NAMES, crate::signal::zplane::NAMES, crate::signal::cfir::NAMES, crate::signal::mtm::NAMES, crate::signal::lomb::NAMES, crate::signal::octave::NAMES, crate::signal::wigner::NAMES, crate::signal::instf::NAMES, crate::signal::envspec::NAMES, crate::signal::tsa::NAMES, crate::signal::vmd::NAMES, crate::signal::tachorpm::NAMES, crate::signal::modal::NAMES, crate::signal::rpmmap::NAMES, crate::signal::rpmorder::NAMES, crate::signal::pspect::NAMES, crate::signal::xspec::NAMES, crate::signal::ifsst::NAMES, crate::signal::ridge::NAMES, crate::signal::digfilt::NAMES, crate::signal::lpfilt::NAMES, crate::signal::modalfit::NAMES, crate::signal::waveforms2::NAMES, crate::signal::ssconv::NAMES, crate::signal::gateway::NAMES, crate::signal::harmonic::NAMES, crate::signal::fillgaps::NAMES, crate::signal::magrec::NAMES, crate::signal::strips::NAMES, crate::signal::specdesc::NAMES, crate::signal::wavelet::NAMES, crate::stats::descr::NAMES, crate::stats::corr::NAMES, crate::stats::dist::NAMES, crate::stats::rnd::NAMES, crate::stats::htest::NAMES, crate::stats::dist_matrix::NAMES, crate::stats::hier::NAMES, crate::stats::pca::NAMES, crate::stats::regress::NAMES, crate::stats::kmeans::NAMES, crate::stats::sampling::NAMES, crate::stats::nonpar::NAMES, crate::stats::anova::NAMES, crate::stats::fitters::NAMES, crate::stats::ks::NAMES, crate::stats::linmodel::NAMES, crate::stats::glmodel::NAMES, crate::stats::misc::NAMES, crate::stats::tests2::NAMES, crate::stats::lifefit::NAMES, crate::stats::generic::NAMES, crate::stats::neighbors::NAMES, crate::stats::classif::NAMES, crate::stats::learners::NAMES, crate::stats::cluster2::NAMES, crate::stats::fits2::NAMES, crate::stats::searchers::NAMES, crate::stats::distobj::NAMES, crate::stats::anova2::NAMES, crate::stats::tests3::NAMES, crate::stats::tests4::NAMES, crate::stats::multcmp::NAMES, crate::stats::anovan::NAMES, crate::stats::tests5::NAMES, crate::stats::tests6::NAMES, crate::stats::tests7::NAMES, crate::stats::tests8::NAMES, crate::stats::tests9::NAMES, crate::stats::tests10::NAMES, crate::stats::tests11::NAMES, crate::stats::cvpart::NAMES, crate::stats::crossval::NAMES]
             .iter()
             .flat_map(|n| n.iter().copied())
             .collect()
@@ -1394,6 +1394,8 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
                         d.resize(n, 1);
                         d[k] = 0;
                         indexing::index(&cur, &[IndexArg::List { ix: vec![], dims: vec![0, 0], from_mask: false }])?
+                    } else if crate::containers::is_categorical(&cur) {
+                        crate::containers::concat(copies, k + 1)?
                     } else {
                         indexing::concat(copies, k)?
                     };
@@ -1721,7 +1723,26 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
             }
             mat(Matrix::row(d.iter().map(|&x| x as f64).collect()))
         }
-        "numel" => num(arg(a, 0, name)?.numel() as f64),
+        "numel" => {
+            let v = arg(a, 0, name)?;
+            if a.len() == 1 {
+                num(v.numel() as f64)
+            } else {
+                // numel(A, idx1, idx2, ...): the number of elements A(idx1, idx2, ...) would have.
+                let d = v.dims();
+                let k = a.len() - 1;
+                let mut total = 1.0;
+                for (j, ix) in a[1..].iter().enumerate() {
+                    let colon = matches!(ix, Value::Num(m) if m.kind == Kind::Char && m.to_string_lossy() == ":");
+                    total *= if colon {
+                        if j + 1 == k { d.iter().skip(j).product::<usize>() as f64 } else { d.get(j).copied().unwrap_or(1) as f64 }
+                    } else {
+                        ix.numel() as f64
+                    };
+                }
+                num(total)
+            }
+        }
         "length" => {
             let d = arg(a, 0, name)?.dims();
             num(if d.iter().any(|&x| x == 0) { 0.0 } else { *d.iter().max().unwrap() as f64 })
@@ -1869,13 +1890,15 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
                     _ => {}
                 }
             }
+            // MATLAB's exist reports 0 for a function or script in a package folder.
+            let function = it.has_function(&n) && !(n.contains('.') && it.function_file(&n).is_some());
             // 1 variable, 5 built-in, 2 function or file, 7 folder.
             let found = match kind.as_str() {
                 "var" => if it.get_var(&n).is_some() { 1.0 } else { 0.0 },
                 "builtin" => if exists(&n) { 5.0 } else { 0.0 },
                 "dir" => if path.is_dir() { 7.0 } else { 0.0 },
-                "file" => if it.has_function(&n) || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
-                _ => if it.get_var(&n).is_some() { 1.0 } else if exists(&n) { 5.0 } else if it.has_function(&n) || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
+                "file" => if function || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
+                _ => if it.get_var(&n).is_some() { 1.0 } else if exists(&n) { 5.0 } else if function || path.is_file() { 2.0 } else if path.is_dir() { 7.0 } else { 0.0 },
             };
             num(found)
         }
@@ -2869,6 +2892,9 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
             let y = m_arg(a, 1, name)?;
             let deg = arg(a, 2, name)?.as_usize()?;
             let n = x.numel();
+            if y.numel() != n {
+                return rt("The first two inputs must have the same number of elements.");
+            }
             // With a third output, x is centred and scaled: mu = [mean(x); std(x)].
             let mu = if nargout >= 3 {
                 let mean = x.data.iter().sum::<f64>() / n as f64;
@@ -3019,12 +3045,20 @@ fn call_dense_inner(it: &mut Interpreter, name: &str, args: &[Value], nargout: u
             while i < a.len() {
                 if a[i].is_text() && !matches!(a[i], Value::Cell(_)) {
                     let t = a[i].text()?;
-                    if t.eq_ignore_ascii_case("UniformOutput") {
+                    // MATLAB accepts a case-insensitive prefix of at least two characters
+                    // of an option name ('un', 'Uniform'); prefixes count only after the
+                    // first input and when a value follows, so a char input to arrayfun is
+                    // not taken for an option.
+                    let opt = |full: &str| {
+                        t.eq_ignore_ascii_case(full)
+                            || (i >= 2 && i + 1 < a.len() && t.len() >= 2 && t.len() <= full.len() && full.is_char_boundary(t.len()) && full[..t.len()].eq_ignore_ascii_case(&t))
+                    };
+                    if opt("UniformOutput") {
                         uniform = a.get(i + 1).map(|v| v.is_true()).transpose()?.unwrap_or(true);
                         i += 2;
                         continue;
                     }
-                    if t.eq_ignore_ascii_case("ErrorHandler") {
+                    if opt("ErrorHandler") {
                         error_handler = a.get(i + 1).cloned();
                         i += 2;
                         continue;

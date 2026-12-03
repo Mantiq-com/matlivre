@@ -688,7 +688,7 @@ fn save(it: &mut Interpreter, a: &[Value]) -> R<()> {
             }
         }
     } else {
-        let names = it.var_names();
+        let names = it.var_names_with_globals();
         let wanted: Vec<String> = if rest.is_empty() { names.clone() } else { names.iter().filter(|n| rest.iter().any(|p| wildcard(p, n))).cloned().collect() };
         for p in &rest {
             if !p.contains('*') && !names.contains(p) {

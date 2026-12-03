@@ -149,9 +149,12 @@ fn structfun(it: &mut Interpreter, a: &[Value], nargout: usize) -> Ret {
     let mut handler = None;
     let mut i = 2;
     while i + 1 < a.len() {
-        match a[i].text()?.to_lowercase().as_str() {
-            "uniformoutput" => uniform = a[i + 1].is_true()?,
-            "errorhandler" => handler = Some(a[i + 1].clone()),
+        // MATLAB accepts a case-insensitive prefix of at least two characters of an option
+        // name ('un', 'Uniform').
+        let t = a[i].text()?.to_lowercase();
+        match t.as_str() {
+            p if p.len() >= 2 && "uniformoutput".starts_with(p) => uniform = a[i + 1].is_true()?,
+            p if p.len() >= 2 && "errorhandler".starts_with(p) => handler = Some(a[i + 1].clone()),
             other => return rt(format!("Unrecognized parameter name '{other}'.")),
         }
         i += 2;
