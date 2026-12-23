@@ -8,6 +8,47 @@ through its exported entry point.
 The interpreter runs without the native compiler, threads, the clipboard, file functions or
 figure export, which a browser does not give a program.
 
+## Upstream update of 2026-12-23
+
+The fork tracks upstream `master`. The selected revision is
+[`d23190b63305c1cb27c28a47b3ee28a22331a515`](https://github.com/campuslivre/matlivre/commit/d23190b63305c1cb27c28a47b3ee28a22331a515),
+retrieved on 2026-12-23. The latest stable release remains
+[`v0.2.1`](https://github.com/campuslivre/matlivre/releases/tag/v0.2.1)
+(`d23a4643a4fb44e9a131907ba793244d04203af4`). The selected revision is one
+commit after the previous one. It raises the workspace version from 0.1.6 to
+0.2.1 and changes no source file. Upstream still has no browser application
+or host bridge, so every browser change in the table below remains necessary.
+The ready message now reports 0.2.1, although the `v0.2.1` tag itself declares
+0.1.6. Identify an installed bundle by its source commit and checksum.
+
+The `host-bridge-6` candidate from source `ec60f08776d2924d206dc7bf2114ab641815b343`
+was built with Rust 1.99.1, Trunk 0.22.3 and wasm-bindgen 0.2.129. The
+published `host-bridge-5` was built with a nightly compiler and Trunk 0.22.2.
+Two builds from the same source gave identical files.
+
+- `matlivre-web-upstream-d23190b.tar.gz` SHA-256 `dd04f8adb310cf71b30520dfae34f0bf584fe577905f7e57e517ffeaae5926e7`
+- `matlivre-web-c657b2ebcbfc7fc8_bg.wasm` SHA-256 `bc1f5d3f293e8b9cd71d4ef21a7cee22c584d6b80b6efab4bc42e3001d3007a8`
+
+In headless Chrome 159 the new build passed these steps through a host page's
+own bridge, with external requests blocked: opening, block edits, ordinary
+save, Save As, export to M without adopting the export name, reopening, an
+edit to an `.m` file, the refusal of an unknown command, the host theme,
+forged messages and disposal. The calculation printed `42 5 0`. A running loop
+refused edits, Stop ended it, and the replacement worker printed `56`.
+`host-bridge-5` lists the same five commands. It opened the MLX file of the
+new build, edited and saved it, and the new build opened the result. No
+console error, page exception, external request, missing file or policy
+violation occurred. Authenticated storage and save acknowledgement stay
+outside these checks.
+
+`cargo test --locked --workspace --no-fail-fast` with
+`RUST_MIN_STACK=16777216` passed on this source and on unmodified upstream
+`d23190b`. The language suite reported 422 passed and two ignored on both.
+Case 2138 of `signal_matlab::signal_functions_match_matlab`, which failed on
+2026-12-03, passes in both runs although no source file changed upstream.
+`cargo build --locked --workspace --bins` passed on both, and the locked
+wasm32 check of `matlivre-web` passed here.
+
 ## Upstream update of 2026-12-03
 
 The fork tracks upstream `master`. The selected revision is
