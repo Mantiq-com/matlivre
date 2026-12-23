@@ -16,11 +16,11 @@ of MATLAB, written in Rust: no MATLAB installation, license or Java runtime is n
 - **Starts in a blink.** The app is ready in 0.3 s (1 s on a first launch). MATLAB needs
   about 4 s for its desktop to run code and 24 s on a cold first start.
 - **Runs live scripts fast.** A typical notebook with four figures runs in 0.11 s. MATLAB's
-  Live Editor takes 4.9 s for the same file, and 14.3 s the first time: 43 to 100 times slower.
+  Live Editor takes 4.9 s for the same file, and 14.3 s the first time: 43 to 100 times slower.[^bench]
 - **Runs code fast.** On a 12-case benchmark of loops, recursion, array growth, linear
   algebra, sorting, strings, structs and cells, MatLivre is 5.5x faster than MATLAB R2023b,
   83x faster than GNU Octave and 83x faster than Scilab (geometric mean), with identical results
-  in all four.
+  in all four.[^bench]
 - **Speaks MATLAB.** 2,149 MATLAB, Symbolic Math and Statistics Toolbox functions, MATLAB's display format,
   error messages and semantics, checked against MATLAB R2023b output.
 - **One small program.** A single 36 MB executable that depends only on DLLs shipped with
@@ -49,7 +49,7 @@ open dist/MatLivre.app
 ## Performance
 
 Measured on one machine (Intel Core i5-10600K, 24 GB, Windows 11) against MATLAB R2023b, GNU Octave
-11.3 and Scilab 2025.0, run one after another.
+11.3 and Scilab 2025.0, run one after another.[^bench]
 
 | | MatLivre | MATLAB R2023b |
 |---|---:|---:|
@@ -64,6 +64,8 @@ script, language, sparse and everyday-operation benchmarks and the reasons for t
 (Cranelift-compiled loops, multithreaded linear algebra and FFT, fused elementwise math, a
 retaining allocator) are in [`docs/performance.md`](docs/performance.md); the scripts are in
 [`benchmarks`](benchmarks).
+
+[^bench]: Benchmarks that include MATLAB were performed by a third party that does not belong to Campus Livre or to the MatLivre development team.
 
 ## The app
 

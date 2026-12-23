@@ -2616,7 +2616,7 @@ checksum = "4744e383959f0db86ede514b809b1c53251889093803c05267acc7d4e7030d70"
 
 [[package]]
 name = "livre-app"
-version = "0.1.6"
+version = "0.2.1"
 dependencies = [
  "arboard",
  "eframe",
@@ -2639,7 +2639,7 @@ dependencies = [
 
 [[package]]
 name = "livre-doc"
-version = "0.1.6"
+version = "0.2.1"
 dependencies = [
  "quick-xml 0.36.2",
  "web-time",
@@ -2648,7 +2648,7 @@ dependencies = [
 
 [[package]]
 name = "livre-lang"
-version = "0.1.6"
+version = "0.2.1"
 dependencies = [
  "arboard",
  "calamine",
@@ -2741,7 +2741,7 @@ dependencies = [
 
 [[package]]
 name = "matlivre-web"
-version = "0.1.6"
+version = "0.2.1"
 dependencies = [
  "eframe",
  "js-sys",
