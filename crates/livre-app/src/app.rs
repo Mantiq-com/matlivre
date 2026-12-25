@@ -2298,17 +2298,20 @@ impl App {
                         let r = widgets::cmd_button(ui, &skin, Some(Ic::Open), file_label(tr("Open")), true, true, open(Menu::Open)).on_hover_text(crate::os::keys(tr("Open a file (Ctrl+O) or a folder")));
                         self.toggle_menu(Menu::Open, &r);
                     }
-                    let open = |m: Menu| self.menu.is_some_and(|(o, _)| o == m);
-                    let r = widgets::cmd_button(ui, &skin, Some(Ic::Save), file_label(tr("Save")), true, true, open(Menu::Save)).on_hover_text(crate::os::keys(tr("Save (Ctrl+S), Save as, Export")));
-                    self.toggle_menu(Menu::Save, &r);
-                    if live {
+                    // It also has its own Save button. Ctrl+S still saves.
+                    if !hosted {
+                        let open = |m: Menu| self.menu.is_some_and(|(o, _)| o == m);
+                        let r = widgets::cmd_button(ui, &skin, Some(Ic::Save), file_label(tr("Save")), true, true, open(Menu::Save)).on_hover_text(crate::os::keys(tr("Save (Ctrl+S), Save as, Export")));
+                        self.toggle_menu(Menu::Save, &r);
                         widgets::bar_divider(ui, &skin);
+                    }
+                    if live {
                         let open = |m: Menu| self.menu.is_some_and(|(o, _)| o == m);
                         let r = widgets::cmd_button(ui, &skin, Some(Ic::Add), file_label(tr("Insert")), true, true, open(Menu::Insert))
                             .on_hover_text(tr("Insert text, code, a heading or a section break"));
                         self.toggle_menu(Menu::Insert, &r);
+                        widgets::bar_divider(ui, &skin);
                     }
-                    widgets::bar_divider(ui, &skin);
                     let idle = !self.running;
                     if widgets::cmd_button(ui, &skin, Some(Ic::Run), run_label(tr("Run section")), idle, false, false).on_hover_text(crate::os::keys(tr("Run the current section (Ctrl+Enter)"))).clicked() {
                         self.run_current_section();
@@ -2366,7 +2369,6 @@ impl App {
         let live = self.tab().kind == Kind::Live;
         #[cfg(target_arch = "wasm32")]
         let _ = live;
-        let hosted = self.hosted();
         let dark = skin.dark;
         let width = if m == Menu::Insert { 300.0 } else { 240.0 };
         let width = if m == Menu::Language { 200.0 } else { width };
@@ -2396,15 +2398,12 @@ impl App {
                 }
                 Menu::Save => {
                     item(ui, MenuEntry::new(Ic::Save, tr("Save")).shortcut(&crate::os::keys("Ctrl+S")), MenuCmd::Save);
-                    // A hosting page names copies and exports itself.
-                    if !hosted {
-                        item(ui, MenuEntry::new(Ic::SaveAs, tr("Save as…")).shortcut(&crate::os::keys("Ctrl+Shift+S")), MenuCmd::SaveAs);
-                        widgets::menu_separator(ui, &skin);
-                        #[cfg(not(target_arch = "wasm32"))]
-                        item(ui, MenuEntry::new(Ic::ExportM, tr("Export as script (.m)…")).enabled(live), MenuCmd::ExportM);
-                        let pdf = widgets::menu_item(ui, &skin, MenuEntry::new(Ic::Pdf, tr("Export as PDF…")).enabled(false), false);
-                        pdf.on_hover_text(tr("PDF export is not available yet."));
-                    }
+                    item(ui, MenuEntry::new(Ic::SaveAs, tr("Save as…")).shortcut(&crate::os::keys("Ctrl+Shift+S")), MenuCmd::SaveAs);
+                    widgets::menu_separator(ui, &skin);
+                    #[cfg(not(target_arch = "wasm32"))]
+                    item(ui, MenuEntry::new(Ic::ExportM, tr("Export as script (.m)…")).enabled(live), MenuCmd::ExportM);
+                    let pdf = widgets::menu_item(ui, &skin, MenuEntry::new(Ic::Pdf, tr("Export as PDF…")).enabled(false), false);
+                    pdf.on_hover_text(tr("PDF export is not available yet."));
                 }
                 Menu::Insert => {
                     item(ui, MenuEntry::new(Ic::Text, tr("Text")), MenuCmd::Insert(BlockKind::Text));
